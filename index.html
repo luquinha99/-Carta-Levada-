@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carta Levada</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1b2a41">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <style>
 :root{--ink:#1b2a41;--paper:#f6f7fa;--stamp:#d99a00;--me:#dbe7ff;--line:#d9dde6}
 @media(prefers-color-scheme:dark){:root{--ink:#e8ecf4;--paper:#0f1623;--me:#23375c;--line:#26324a}}
@@ -148,6 +151,7 @@ function newGroup() {
   S.emit('newGroup', { name, members: m.split(',').map(x => x.trim().toLowerCase()) }, (err, id) => err ? alert(err) : openChat(id));
 }
 $('#p').addEventListener('keydown', e => { if (e.key === 'Enter') auth('login'); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
 const tk = localStorage.getItem('tk'); if (tk) start(tk);
 </script>
 </body>

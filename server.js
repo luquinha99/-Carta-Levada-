@@ -14,6 +14,7 @@ const app = express();
 app.use(express.json());
 app.use('/f', (q, r, n) => { r.setHeader('X-Content-Type-Options', 'nosniff'); r.setHeader('Content-Security-Policy', 'sandbox'); n(); }, express.static(DIR + '/up'));
 app.get('/', (q, r) => r.sendFile(path.join(__dirname, 'index.html')));
+app.get(['/manifest.json', '/sw.js', '/icon-192.png', '/icon-512.png'], (q, r) => r.sendFile(path.join(__dirname, q.path)));
 
 app.post(['/api/register', '/api/login'], (q, r) => {
   const n = String(q.body.name || '').trim().toLowerCase(), p = String(q.body.pass || '');
